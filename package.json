@@ -1,0 +1,32 @@
+{
+  "name": "gike",
+  "module": "src/cli.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun src/cli.ts",
+    "check": "tsc --noEmit",
+    "test": "bun test",
+    "test:e2e": "bun scripts/testnet-e2e.ts",
+    "build": "bun scripts/build.ts",
+    "test:package": "bun scripts/package-smoke.ts",
+    "check:provider": "bun scripts/provider-check.ts",
+    "test:e2e:local": "bash scripts/local-e2e.sh"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5"
+  },
+  "peerDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@noble/hashes": "^2.5.0",
+    "@opentui/core": "^0.9.17",
+    "@scure/base": "^2.5.1",
+    "@synonymdev/pubky": "0.20.0",
+    "pubky-social-specs": "^1.0.0",
+    "zod": "^4.6.7"
+  },
+  "version": "0.1.0"
+}

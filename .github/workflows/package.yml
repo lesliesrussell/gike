@@ -1,0 +1,28 @@
+name: Package checks
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.0
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun test
+      - run: bun run build
+      - run: bun run test:package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gike-${{ matrix.os }}
+          path: |
+            dist/*.tar.gz
+            dist/*.sha256
