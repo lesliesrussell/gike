@@ -2,11 +2,11 @@
 
 Read-only checks against the public deployment passed:
 
-| Request | Result |
-| --- | --- |
-| `GET https://pubky.app` | HTTP 200; public page advertises `https://homeserver.pubky.app`, `https://homegate.pubky.app` and `https://passport.pubky.app` |
-| `GET https://homegate.pubky.app/sms_verification/info` | HTTP 200 |
-| `GET https://homegate.pubky.app/ln_verification/info` | HTTP 200; advertised verification amount 1000 sats |
+| Request                                                | Result                                                                                                                         |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `GET https://pubky.app`                                | HTTP 200; public page advertises `https://homeserver.pubky.app`, `https://homegate.pubky.app` and `https://passport.pubky.app` |
+| `GET https://homegate.pubky.app/sms_verification/info` | HTTP 200                                                                                                                       |
+| `GET https://homegate.pubky.app/ln_verification/info`  | HTTP 200; advertised verification amount 1000 sats                                                                             |
 
 The routes match the official app's Homegate API implementation on its `dev`
 branch. The provider is available from this environment; this does not prove an

@@ -11,12 +11,13 @@
     "build": "bun scripts/build.ts",
     "test:package": "bun scripts/package-smoke.ts",
     "check:provider": "bun scripts/provider-check.ts",
-    "test:e2e:local": "bash scripts/local-e2e.sh"
+    "test:e2e:local": "bash scripts/local-e2e.sh",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5"
-  },
-  "peerDependencies": {
+    "@types/bun": "^1.4.5",
+    "prettier": "^3.10.2",
     "typescript": "^7.0.2"
   },
   "dependencies": {
@@ -28,5 +29,8 @@
     "pubky-social-specs": "^1.0.0",
     "zod": "^4.6.7"
   },
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "engines": {
+    "bun": ">=1.4.0"
+  }
 }

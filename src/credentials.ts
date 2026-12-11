@@ -9,14 +9,20 @@ export interface CredentialVault {
   delete(): Promise<void>;
 }
 // Isolate sessions belonging to separate local profiles/test directories.
-export function credentialName(directory = process.env.GIKE_DATA_DIR ?? join(homedir(), ".local", "share", "gike")) {
+export function credentialName(
+  directory = process.env.GIKE_DATA_DIR ?? join(homedir(), ".local", "share", "gike"),
+) {
   return createHash("sha256").update(resolve(directory)).digest("hex");
 }
 export function systemVault(name = credentialName()): CredentialVault {
   const address = { service: "gike.pubky.session.v1", name };
   return {
     get: () => Bun.secrets.get(address),
-    set: async value => { await Bun.secrets.set({ ...address, value }); },
-    delete: async () => { await Bun.secrets.delete(address); },
+    set: async (value) => {
+      await Bun.secrets.set({ ...address, value });
+    },
+    delete: async () => {
+      await Bun.secrets.delete(address);
+    },
   };
 }

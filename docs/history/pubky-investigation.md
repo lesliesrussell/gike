@@ -1,5 +1,7 @@
 # Pubky fit investigation — 2026-12-10
 
+> Historical record from development on 2026-12-10. Behavior and test counts below may be superseded. See the [current documentation](../README.md).
+
 > Historical investigation. The subsequent product decision is to use mypubky
 > directly, without a Gike card schema/editor/publisher. See README.md for the
 > current launcher architecture; proposed custom-card work below is superseded.
@@ -19,25 +21,25 @@ No real identities were created, providers provisioned, or messages published.
 
 ## What already exists
 
-| Component | Existing capability | Gike's use |
-| --- | --- | --- |
-| [pubky-homeserver](https://github.com/pubky/pubky-homeserver) | Public/private storage, signup, grant auth, JS/WASM and Rust SDKs, local testnet | Use its client APIs; offer an operator installation separately |
-| [pkarr](https://github.com/pubky/pkarr) / [mainline](https://github.com/pubky/mainline) | Signed public-key routing records over the Mainline DHT | Use indirectly through the SDK; do not invent a directory for locating a known identity |
-| [pkdns](https://github.com/pubky/pkdns) | DNS resolution for public-key domains | Optional web-facing integration, not a prerequisite users configure |
-| [pubky-passport](https://github.com/pubky/pubky-passport) | Browser signer, identity creation/restoration, Google and optionally Apple onboarding, encrypted provider backup | Primary low-friction browser onboarding candidate |
-| [pubky-ring](https://github.com/pubky/pubky-ring) | Mobile identity creation/import, approval, recovery, revocation, homeserver management | Alternative signer for people who already use it or want mobile key custody |
-| [homegate](https://github.com/pubky/homegate) | Signup token issuance with configurable verification methods | Infrastructure behind a managed signup path; not a screen ordinary users should configure |
-| [pubky-social-specs](https://github.com/pubky/pubky-social-specs) | Shared profile, links, status, follows, tags and other social schemas | Read existing profiles and preserve interoperability |
-| [mypubky](https://github.com/pubky/mypubky) | Public card, edit flow, links, sharing QR, backgrounds, Pubky profile integration | Closest existing product to our contact-card idea; study its behavior and storage mapping |
-| [pubky-indexer](https://github.com/pubky/pubky-indexer) | Local client-side crawl and query engine with injectable transport/store/domain | Candidate for local discovery and cached profiles without operating Nexus |
-| [pubky-nexus](https://github.com/pubky/pubky-nexus) | Hosted aggregation, social graph, user/content/tag queries | Optional broader discovery provider; avoid making it the authority for saved contacts |
-| [pinakes](https://github.com/pubky/pinakes) | Index/search for external resources referenced on Pubky | Relevant later for business resources, places and external links; not necessary for the first people finder |
-| [pubky-app-templates](https://github.com/pubky/pubky-app-templates) | Examples of auth, sessions, storage, encryption, proofs and events | Reference for integration behavior and tests |
-| [pubky-app-wrapped](https://github.com/pubky/pubky-app-wrapped) | Tauri shell, Rust network plugin, OS credential storage, per-app scopes, partial Tor integration | Strong reference/candidate for a desktop GUI shell; not a Bun TUI dependency |
-| [pubky-backup](https://github.com/pubky/pubky-backup) | Desktop backup of user data; testnet and mirroring experiments | Reuse supported backup concepts; do not equate identity recovery with data recovery |
-| [pubky-dispatch](https://github.com/pubky/pubky-dispatch) | Encrypted inbox, admission, app coordination, provider moves, push hooks | Closely matches the earlier switchboard conversation, but explicitly development-only for now |
-| [pubky-chat](https://github.com/pubky/pubky-chat) | Chat vocabulary, schemas, vectors and admission/transport design | Future compatibility target, not a currently shipped TS chat library |
-| [http-relay](https://github.com/pubky/http-relay) | ACK-based channel relay, bounded storage and optional persistence | Existing auth/delivery infrastructure; not intrinsically a storage-free presence switchboard |
+| Component                                                                               | Existing capability                                                                                              | Gike's use                                                                                                  |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [pubky-homeserver](https://github.com/pubky/pubky-homeserver)                           | Public/private storage, signup, grant auth, JS/WASM and Rust SDKs, local testnet                                 | Use its client APIs; offer an operator installation separately                                              |
+| [pkarr](https://github.com/pubky/pkarr) / [mainline](https://github.com/pubky/mainline) | Signed public-key routing records over the Mainline DHT                                                          | Use indirectly through the SDK; do not invent a directory for locating a known identity                     |
+| [pkdns](https://github.com/pubky/pkdns)                                                 | DNS resolution for public-key domains                                                                            | Optional web-facing integration, not a prerequisite users configure                                         |
+| [pubky-passport](https://github.com/pubky/pubky-passport)                               | Browser signer, identity creation/restoration, Google and optionally Apple onboarding, encrypted provider backup | Primary low-friction browser onboarding candidate                                                           |
+| [pubky-ring](https://github.com/pubky/pubky-ring)                                       | Mobile identity creation/import, approval, recovery, revocation, homeserver management                           | Alternative signer for people who already use it or want mobile key custody                                 |
+| [homegate](https://github.com/pubky/homegate)                                           | Signup token issuance with configurable verification methods                                                     | Infrastructure behind a managed signup path; not a screen ordinary users should configure                   |
+| [pubky-social-specs](https://github.com/pubky/pubky-social-specs)                       | Shared profile, links, status, follows, tags and other social schemas                                            | Read existing profiles and preserve interoperability                                                        |
+| [mypubky](https://github.com/pubky/mypubky)                                             | Public card, edit flow, links, sharing QR, backgrounds, Pubky profile integration                                | Closest existing product to our contact-card idea; study its behavior and storage mapping                   |
+| [pubky-indexer](https://github.com/pubky/pubky-indexer)                                 | Local client-side crawl and query engine with injectable transport/store/domain                                  | Candidate for local discovery and cached profiles without operating Nexus                                   |
+| [pubky-nexus](https://github.com/pubky/pubky-nexus)                                     | Hosted aggregation, social graph, user/content/tag queries                                                       | Optional broader discovery provider; avoid making it the authority for saved contacts                       |
+| [pinakes](https://github.com/pubky/pinakes)                                             | Index/search for external resources referenced on Pubky                                                          | Relevant later for business resources, places and external links; not necessary for the first people finder |
+| [pubky-app-templates](https://github.com/pubky/pubky-app-templates)                     | Examples of auth, sessions, storage, encryption, proofs and events                                               | Reference for integration behavior and tests                                                                |
+| [pubky-app-wrapped](https://github.com/pubky/pubky-app-wrapped)                         | Tauri shell, Rust network plugin, OS credential storage, per-app scopes, partial Tor integration                 | Strong reference/candidate for a desktop GUI shell; not a Bun TUI dependency                                |
+| [pubky-backup](https://github.com/pubky/pubky-backup)                                   | Desktop backup of user data; testnet and mirroring experiments                                                   | Reuse supported backup concepts; do not equate identity recovery with data recovery                         |
+| [pubky-dispatch](https://github.com/pubky/pubky-dispatch)                               | Encrypted inbox, admission, app coordination, provider moves, push hooks                                         | Closely matches the earlier switchboard conversation, but explicitly development-only for now               |
+| [pubky-chat](https://github.com/pubky/pubky-chat)                                       | Chat vocabulary, schemas, vectors and admission/transport design                                                 | Future compatibility target, not a currently shipped TS chat library                                        |
+| [http-relay](https://github.com/pubky/http-relay)                                       | ACK-based channel relay, bounded storage and optional persistence                                                | Existing auth/delivery infrastructure; not intrinsically a storage-free presence switchboard                |
 
 ## The most consequential findings
 
@@ -219,11 +221,11 @@ Sources: [Dispatch status](https://github.com/pubky/pubky-dispatch#readme),
 
 Selected inspected HEADs, to make this moving ecosystem review reproducible:
 
-| Repository | Commit |
-| --- | --- |
-| pubky-passport | 3b6c303ebf4e4577d68c10d987a13eeb6a885ddb |
-| pubky-indexer | 77ae1c2c1c927cba424f06c00790c760428302c5 |
+| Repository         | Commit                                   |
+| ------------------ | ---------------------------------------- |
+| pubky-passport     | 3b6c303ebf4e4577d68c10d987a13eeb6a885ddb |
+| pubky-indexer      | 77ae1c2c1c927cba424f06c00790c760428302c5 |
 | pubky-social-specs | 7682986a9dddf9f858a15888367bcba2c2785ba6 |
-| pubky-nexus | d7cbf06fc14a07690a29679e4808452cedbea115 |
-| mypubky | 00528550a1fcaf1e98c50d56160fc34c35dfe20a |
-| pubky-app-wrapped | e0338f06956086432532ca8c14effdfa1c2f1fb9 |
+| pubky-nexus        | d7cbf06fc14a07690a29679e4808452cedbea115 |
+| mypubky            | 00528550a1fcaf1e98c50d56160fc34c35dfe20a |
+| pubky-app-wrapped  | e0338f06956086432532ca8c14effdfa1c2f1fb9 |

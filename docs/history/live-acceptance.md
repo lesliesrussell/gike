@@ -1,5 +1,7 @@
 # Public browsing and action authorization acceptance
 
+> Historical record from development on 2026-12-10. Behavior and test counts below may be superseded. See the [current documentation](../README.md).
+
 1. Start Gike on a fresh profile. People should appear immediately, with no
    Connect/Login screen, browser launch, Keychain access, or authentication wait.
 2. Search, discover, read profiles and explore public relationships without any
@@ -45,7 +47,6 @@ public profile details still come from Nexus.
 Regression coverage includes the legacy-layout repair and fresh-client following
 reads with missing indexed relationships/profiles. `bun test`: 24 passing;
 `bun run check`: passing. Card editing still opens the existing card application.
-
 
 ## Native profile editor — 2026-12-10
 
@@ -160,7 +161,7 @@ homeserver, routing/approval relays and temporary PostgreSQL. It covers native
 signup and local signed approval; profile/email/media/Paykit publication; unindexed
 card reading; encrypted recovery export and fresh-profile TUI import; six-file
 public/private backup; deliberate deletion followed by verified restore; and
-scoped-session restoration after restart. See [the full report](testnet-e2e.md).
+scoped-session restoration after restart. See [the full report](../testnet-e2e.md).
 All temporary user credentials/files were removed, and services were stopped.
 Production identity and data were untouched. Final checks: 51 tests and TypeScript.
 
@@ -192,4 +193,4 @@ locally. No Apple Developer signing/notarization or automatic publication was do
 
 Production GET-only provider checks succeeded. Actual production registration is
 pending a provider invitation/user verification; the existing identity was not used
-as a test account. See production-provider-check.md for exact endpoints/results.
+as a test account. See ../production-provider-check.md for exact endpoints/results.

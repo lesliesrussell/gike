@@ -13,8 +13,15 @@ export const readFollowing: FollowingReader = async (owner, skip, limit) => {
     let cursor: string | undefined;
     while (ids.length < skip + limit) {
       let entries: string[];
-      try { entries = await storage.list(prefix, cursor, false, Math.min(100, skip + limit - ids.length), true); }
-      catch (error) {
+      try {
+        entries = await storage.list(
+          prefix,
+          cursor,
+          false,
+          Math.min(100, skip + limit - ids.length),
+          true,
+        );
+      } catch (error) {
         const status = (error as { data?: { statusCode?: number } })?.data?.statusCode;
         if (status === 404 || status === 410) break;
         throw error;
@@ -30,5 +37,7 @@ export const readFollowing: FollowingReader = async (owner, skip, limit) => {
       }
     }
     return ids.slice(skip, skip + limit);
-  } finally { storage.free(); }
+  } finally {
+    storage.free();
+  }
 };

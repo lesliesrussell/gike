@@ -18,7 +18,7 @@ sh install.sh --prefix '/path/to/my tools'
 
 Run the same command with a newer bundle to update. A failed checksum or incompatible executable keeps the existing installation. Checksums detect damage; they are not publisher signatures. macOS builds have an ad-hoc signature and are not Apple-notarized.
 
-**Distribution status:** this checkout has no Git remote or public release URL configured. The tested macOS arm64 bundle is built locally under `dist/`; the package workflow also prepares artifacts for macOS and Linux. No public download endpoint has been published. Obtain the bundle from the project maintainer. Linux installation/runtime checks are defined in CI but were not run locally on Linux.
+**Distribution status:** the source is public at [lesliesrussell/gike](https://github.com/lesliesrussell/gike). Prebuilt releases are not published automatically. The tested macOS arm64 bundle is built locally under `dist/`; the package workflow also prepares artifacts for macOS and Linux. Use the maintainer-provided bundle or build from source until a release is published. Obtain the bundle from the project maintainer. Linux installation/runtime checks are defined in CI but were not run locally on Linux.
 
 From a developer checkout, after `bun run build`, the equivalent one-command install is:
 

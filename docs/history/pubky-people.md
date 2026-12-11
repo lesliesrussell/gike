@@ -1,5 +1,7 @@
 # Pubky people: research and native integration
 
+> Historical record from development on 2026-12-10. Behavior and test counts below may be superseded. See the [current documentation](../README.md).
+
 Investigated 2026-12-10. Gike's former second option pointed at `pubky.app`, a
 complete social client, rather than a standalone directory. The source tree
 includes feeds, posts/replies, tagging, collections, notifications, profile
@@ -36,13 +38,13 @@ Sources inspected:
 The live schema inspected reports Nexus 0.4.1. It defines the following contracts
 used by this implementation:
 
-| Operation | Existing API |
-| --- | --- |
-| Name-prefix lookup | `GET /v1/search/users/by_name/{prefix}` |
-| Public-key-prefix lookup | `GET /v1/search/users/by_id/{prefix}` |
-| Hydrate search results | `POST /v1/stream/users/by_ids` |
-| Discover/recommend/relationships | `GET /v1/stream/users?source=…` |
-| Full profile | `GET /v1/user/{public-key}` |
+| Operation                        | Existing API                            |
+| -------------------------------- | --------------------------------------- |
+| Name-prefix lookup               | `GET /v1/search/users/by_name/{prefix}` |
+| Public-key-prefix lookup         | `GET /v1/search/users/by_id/{prefix}`   |
+| Hydrate search results           | `POST /v1/stream/users/by_ids`          |
+| Discover/recommend/relationships | `GET /v1/stream/users?source=…`         |
+| Full profile                     | `GET /v1/user/{public-key}`             |
 
 ## Implemented inside Gike
 
